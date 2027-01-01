@@ -1,7 +1,7 @@
 /* Persim: funciona sem internet. Com rede, busca a versão nova; sem rede, usa a guardada. */
-const CACHE='persim-offline-v1';
+const CACHE='persim-offline-v2';
 self.addEventListener('install',e=>{
- e.waitUntil(caches.open(CACHE).then(c=>c.add(new Request('./',{cache:'reload'}))).then(()=>self.skipWaiting()));
+ e.waitUntil(caches.open(CACHE).then(c=>c.addAll(['./','manifest.webmanifest','icon-192.png','icon-512.png','icon-maskable.png'].map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting()));
 });
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch',e=>{
